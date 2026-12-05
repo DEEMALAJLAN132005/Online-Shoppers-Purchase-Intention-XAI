@@ -1,0 +1,13 @@
+{
+  "max_reconstruction_errors": {
+    "extra": 9.774424714059649e-09,
+    "hist": 1.887379141862766e-15,
+    "soft_voting": 4.8872124125409755e-09
+  },
+  "sample_size": 200,
+  "background_size": 100,
+  "seed": 42,
+  "hist_method": "permutation",
+  "extra_method": "tree_probability",
+  "shap_version": "0.49.1"
+}

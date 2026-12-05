@@ -1,0 +1,3 @@
+Online Shoppers Purchasing Intention Dataset
+UCI Machine Learning Repository
+https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset

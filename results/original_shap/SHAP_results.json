@@ -1,0 +1,73 @@
+{
+  "dataset": "UCI Online Shoppers Purchasing Intention",
+  "target": "Revenue",
+  "purchase_class": 1,
+  "model": "ExtraTreesClassifier",
+  "model_parameters": {
+    "n_estimators": 200,
+    "max_features": 0.5,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "train_sessions": 9864,
+  "test_sessions": 2466,
+  "processed_features": 74,
+  "shap_sessions": 24,
+  "test_metrics": {
+    "accuracy": 0.8880778588807786,
+    "balanced_accuracy": 0.7787794816653435,
+    "precision": 0.6440217391304348,
+    "recall": 0.6204188481675392,
+    "f1": 0.632,
+    "average_precision": 0.7133960238916602,
+    "roc_auc": 0.9175053511672077
+  },
+  "shap_additivity_max_error": 3.933728343064047e-13,
+  "example_test_row_index": 2392,
+  "example_true_revenue": 1,
+  "example_predicted_revenue": 1,
+  "example_predicted_probability": 0.7277176621276795,
+  "top_original_features": [
+    {
+      "original_feature": "PageValues",
+      "mean_absolute_shap": 0.27987130464217497
+    },
+    {
+      "original_feature": "Month",
+      "mean_absolute_shap": 0.10831110015079422
+    },
+    {
+      "original_feature": "ExitRates",
+      "mean_absolute_shap": 0.040228703980474734
+    },
+    {
+      "original_feature": "TrafficType",
+      "mean_absolute_shap": 0.03964147020349223
+    },
+    {
+      "original_feature": "Region",
+      "mean_absolute_shap": 0.02273058319350268
+    },
+    {
+      "original_feature": "VisitorType",
+      "mean_absolute_shap": 0.01856711437581211
+    },
+    {
+      "original_feature": "BounceRates",
+      "mean_absolute_shap": 0.015858355191836003
+    },
+    {
+      "original_feature": "OperatingSystems",
+      "mean_absolute_shap": 0.01435159622095916
+    },
+    {
+      "original_feature": "ProductRelated",
+      "mean_absolute_shap": 0.013881656456553551
+    },
+    {
+      "original_feature": "Browser",
+      "mean_absolute_shap": 0.013675125936082264
+    }
+  ]
+}

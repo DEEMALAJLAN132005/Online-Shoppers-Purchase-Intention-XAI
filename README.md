@@ -1,24 +1,48 @@
-# Online Shoppers' Purchase Intention Prediction Using Explainable AI
+# Online Shoppers’ Purchase Intention Prediction Using Explainable AI
 
 CAI320 — Machine Learning and Pattern Recognition
 
 ## Overview
-This academic project investigates binary purchase-intention prediction using online shopping session data. It compares Linear SVM, K-Nearest Neighbors, Extra Trees and Histogram Gradient Boosting, alongside feature selection and soft voting. SHAP is used to interpret model predictions.
+Binary classification of purchase intention using the [UCI Online Shoppers Purchasing Intention Dataset](https://doi.org/10.24432/C5F88Q). The project compares Linear SVM, KNN, Extra Trees, and Histogram Gradient Boosting, with ANOVA, mutual information, and equal-weight soft voting. Additional experiments examine PageValues sensitivity, duplicate overlap and expanded SHAP explanations.
 
-## Dataset
-[UCI Online Shoppers Purchasing Intention Dataset](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset) — DOI: [10.24432/C5F88Q](https://doi.org/10.24432/C5F88Q).
+## Results
+| Model | CV F1 | Test F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Soft Voting (all features) | 0.6721 | 0.6573 | 0.9278 |
+| HistGradientBoosting (all features) | 0.6666 | 0.6618 | 0.9329 |
 
-## Methodology
-- Data exploration and preprocessing
-- Stratified evaluation and hyperparameter tuning
-- ANOVA and mutual information feature selection
-- Model comparison and soft voting
-- PageValues sensitivity analysis and duplicate-overlap checks
-- SHAP explainability
+Soft voting had the highest observed CV F1; HGB had the highest test F1. No statistical superiority is established. Removing PageValues reduced voting test F1 to 0.2369 under fixed settings; this does not establish leakage. Expanded SHAP uses 200 test sessions and 100 training background rows, with approximate permutation explanations for HGB. Independent masking can produce unrealistic one-hot combinations.
 
-## Repository status
-The final notebooks, results, figures and reproducibility instructions are pending integration. This repository is currently being prepared for the academic submission.
+![Soft voting SHAP](figures/expanded_shap/soft_voting_bar.png)
+
+## Run locally
+Use Python 3.11 or 3.12. From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+jupyter lab
+```
+Open `notebooks/01_model_comparison.ipynb`, then `notebooks/02_expanded_shap.ipynb`, and run all cells in each. To repeat the sensitivity and duplicate-overlap analysis:
+
+```bash
+python scripts/sensitivity.py
+```
+
+The notebooks were adapted from the original Colab versions to read local data. Syntax and notebook structure were checked; the adapted versions have not been rerun end to end. Dependency versions are proposed for reproduction, not a complete original environment lock. Saved results are from the original experiments, not a new run.
+
+## Repository layout
+- `dataset/`: original UCI data and source information
+- `notebooks/`: model comparison and expanded SHAP
+- `scripts/`: sensitivity and overlap analysis
+- `results/`: original and additional experiment outputs
+- `figures/`: original and expanded SHAP plots
+
+The academic report is maintained separately pending final integration; student identifiers are not included in this public package.
 
 ## References
+- [UCI dataset](https://doi.org/10.24432/C5F88Q)
+- [Sakar et al.](https://doi.org/10.1007/s00521-018-3523-0)
+- [Satu & Islam](https://doi.org/10.1007/s44163-023-00086-0)
+- [Wang](https://doi.org/10.54254/2755-2721/2026.GL34621)
 - [SHAP documentation](https://shap.readthedocs.io/)
 - [scikit-learn documentation](https://scikit-learn.org/stable/)
