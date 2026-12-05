@@ -28,7 +28,7 @@ Open `notebooks/01_model_comparison.ipynb`, then `notebooks/02_expanded_shap.ipy
 python scripts/sensitivity.py
 ```
 
-The notebooks were adapted from the original Colab versions to read local data. Syntax and notebook structure were checked; the adapted versions have not been rerun end to end. Dependency versions are proposed for reproduction, not a complete original environment lock. Saved results are from the original experiments, not a new run.
+Both notebooks were rerun in Google Colab after downloading the dataset into the runtime. All 13 configurations matched the original displayed metrics to four decimal places. Expanded SHAP reconstruction errors matched the original run (SHAP 0.54.1 versus 0.49.1). A supplementary Colab sensitivity rerun matched all eight metrics for both configurations to four decimal places (16/16 values). See [verified sensitivity results](results/sensitivity_verified.csv); the original results are retained. The standalone script and local environment were not rerun. Dependency versions are proposed for reproduction, not a complete environment lock.
 
 ## Repository layout
 - `dataset/`: original UCI data and source information
