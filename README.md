@@ -22,22 +22,24 @@ Use Python 3.11 or 3.12. From the repository root:
 python -m pip install -r requirements.txt
 jupyter lab
 ```
-Open `notebooks/01_model_comparison.ipynb`, then `notebooks/02_expanded_shap.ipynb`, and run all cells in each. To repeat the sensitivity and duplicate-overlap analysis:
+Open `notebooks/01_model_comparison.ipynb`, then `notebooks/02_expanded_shap.ipynb`, and run all cells in each. The setup cells locate the bundled CSV or download it if missing. In Colab, upload each notebook separately and run all cells. Saved outputs are retained from the verified runs. To repeat the sensitivity and duplicate-overlap analysis:
 
 ```bash
 python scripts/sensitivity.py
 ```
 
-Both notebooks were rerun in Google Colab after downloading the dataset into the runtime. All 13 configurations matched the original displayed metrics to four decimal places. Expanded SHAP reconstruction errors matched the original run (SHAP 0.54.1 versus 0.49.1). A supplementary Colab sensitivity rerun matched all eight metrics for both configurations to four decimal places (16/16 values). See [verified sensitivity results](results/sensitivity_verified.csv); the original results are retained. The standalone script and local environment were not rerun. Dependency versions are proposed for reproduction, not a complete environment lock.
+Both notebooks were rerun in Google Colab after downloading the dataset into the runtime. All 13 configurations matched the original displayed metrics to four decimal places. Expanded SHAP reconstruction errors matched the original run (SHAP 0.54.1 versus 0.49.1). A supplementary Colab sensitivity rerun matched all eight metrics for both configurations to four decimal places (16/16 values). The executed [Colab sensitivity notebook](notebooks/03_sensitivity_colab.ipynb) and its [recomputed CSV](results/sensitivity_recomputed.csv) are included. See [verified sensitivity results](results/sensitivity_verified.csv); the original results are retained. The standalone script and local environment were not rerun. Dependency versions are proposed for reproduction, not a complete environment lock.
 
 ## Repository layout
 - `dataset/`: original UCI data and source information
-- `notebooks/`: model comparison and expanded SHAP
+- `notebooks/`: model comparison, expanded SHAP, and executed Colab sensitivity analysis
 - `scripts/`: sensitivity and overlap analysis
 - `results/`: original and additional experiment outputs
 - `figures/`: original and expanded SHAP plots
 
-The final academic report is included in this repository and provides a comprehensive overview of the project methodology, experimental results, model evaluation, SHAP analysis, limitations, and conclusions.
+The final academic report is included in this private Blackboard submission and provides a comprehensive overview of the project methodology, experimental results, model evaluation, SHAP analysis, limitations, and conclusions.
+
+The `reproduction/` folder retains the report-referenced sensitivity results path. The report contains student identifiers; do not publish this private submission ZIP publicly.
 
 ## References
 - [UCI dataset](https://doi.org/10.24432/C5F88Q)
