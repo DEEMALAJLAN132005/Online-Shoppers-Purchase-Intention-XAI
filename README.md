@@ -37,7 +37,7 @@ Both notebooks were rerun in Google Colab after downloading the dataset into the
 - `results/`: original and additional experiment outputs
 - `figures/`: original and expanded SHAP plots
 
-The academic report is maintained separately pending final integration; student identifiers are not included in this public package.
+The final academic report is included in this repository and provides a comprehensive overview of the project methodology, experimental results, model evaluation, SHAP analysis, limitations, and conclusions.
 
 ## References
 - [UCI dataset](https://doi.org/10.24432/C5F88Q)
